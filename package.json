@@ -1,0 +1,62 @@
+export default function IAThiago() {
+  const mensajes = [
+    { autor: 'IA', texto: 'Hola, soy la IA de Thiago. Preguntame algo.' }
+  ];
+
+  return (
+    <div className="min-h-screen bg-black text-white flex items-center justify-center p-6">
+      <div className="w-full max-w-xl bg-zinc-900 rounded-3xl shadow-2xl p-6 border border-zinc-700">
+        <h1 className="text-3xl font-bold mb-2 text-center">IA de Thiago</h1>
+        <p className="text-zinc-400 text-center mb-6">
+          Un mini asistente inteligente estilo chatbot.
+        </p>
+
+        <div className="space-y-4 mb-6">
+          {mensajes.map((msg, index) => (
+            <div
+              key={index}
+              className={`p-4 rounded-2xl ${
+                msg.autor === 'IA'
+                  ? 'bg-zinc-800 text-white'
+                  : 'bg-white text-black'
+              }`}
+            >
+              <p className="text-sm opacity-70 mb-1">{msg.autor}</p>
+              <p>{msg.texto}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="flex gap-3">
+          <input
+            type="text"
+            placeholder="Escribí un mensaje..."
+            className="flex-1 rounded-2xl bg-zinc-800 border border-zinc-700 px-4 py-3 outline-none"
+          />
+          <button className="bg-white text-black px-5 py-3 rounded-2xl font-semibold hover:scale-105 transition">
+            Enviar
+          </button>
+        </div>
+
+        <div className="mt-6 grid grid-cols-2 gap-3 text-sm">
+          <div className="bg-zinc-800 rounded-2xl p-4">
+            <h2 className="font-bold mb-2">Funciones</h2>
+            <ul className="space-y-1 text-zinc-300">
+              <li>• Responde preguntas</li>
+              <li>• Diseño moderno</li>
+              <li>• Fácil de mejorar</li>
+            </ul>
+          </div>
+
+          <div className="bg-zinc-800 rounded-2xl p-4">
+            <h2 className="font-bold mb-2">Ideas</h2>
+            <ul className="space-y-1 text-zinc-300">
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+  }
+}
